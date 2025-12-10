@@ -1,0 +1,162 @@
+﻿<Window x:Class="A5_1.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:A5_1.ViewModels"
+        xmlns:models="clr-namespace:A5_1.Models"
+        Title="A5.1_FernandezAlejandro"
+        Height="500" Width="900"
+        Icon="/Assets/food.ico">
+
+    <!-- Recursos -->
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/Estilos.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <!-- ViewModel -->
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid Background="#D9ECFF" Margin="8">
+        <Border BorderBrush="Black" BorderThickness="2" Background="White" Margin="8">
+            <Grid Margin="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.2*"/>
+                    <ColumnDefinition Width="0.1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- =================== LISTADO DE TARJETAS =================== -->
+                <Border Grid.Column="0" BorderBrush="LightGray" BorderThickness="1" Margin="0,0,8,0" Padding="6">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ListBox ItemsSource="{Binding Platos}"
+                                 SelectedItem="{Binding SelectedPlato, Mode=TwoWay}"
+                                 BorderThickness="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type models:Plato}">
+                                    <Border Style="{StaticResource TarjetaPlatoStyle}">
+                                        <StackPanel>
+
+                                            <!-- Nombre -->
+                                            <TextBlock Text="{Binding Nombre}"
+                                                       Style="{StaticResource NombrePlatoStyle}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,0,0,4"/>
+
+                                            <!-- Imagen -->
+                                            <Image Source="{Binding Imagen}"
+                                                   Height="120"
+                                                   Stretch="UniformToFill"
+                                                   Margin="0,0,0,8"/>
+
+                                            <!-- Pie tarjeta -->
+                                            <DockPanel VerticalAlignment="Bottom" LastChildFill="False" Margin="4">
+
+                                                <!-- Bandera -->
+                                                <Image DockPanel.Dock="Left"
+                                                       Source="{Binding Bandera}"
+                                                       Width="30" Height="20"
+                                                       ToolTip="{Binding Tipo}"
+                                                       Margin="0,0,8,0"/>
+
+                                                <!-- Iconos alérgenos -->
+                                                <ItemsControl ItemsSource="{Binding ListaAlergenos}"
+                                                              DockPanel.Dock="Right">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <StackPanel Orientation="Horizontal"
+                                                                        HorizontalAlignment="Right"/>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Image Source="{Binding Icono}"
+                                                                   Style="{StaticResource AlergenoIconStyle}">
+                                                                <Image.ToolTip>
+                                                                    <TextBlock Text="{Binding Nombre}"/>
+                                                                </Image.ToolTip>
+                                                            </Image>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+
+                                            </DockPanel>
+
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Separador -->
+                <Grid Grid.Column="1"/>
+
+                <!-- =================== FORMULARIO DERECHA =================== -->
+                <Border Grid.Column="2" BorderBrush="LightGray" BorderThickness="1" Padding="6">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="4,0,0,0">
+
+                            <TextBlock Text="Detalle del plato"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+
+                            <StackPanel IsEnabled="{Binding IsFormEnabled}">
+
+                                <!-- Nombre -->
+                                <TextBlock Text="Nombre del plato" FontWeight="Bold"/>
+                                <TextBox Text="{Binding SelectedPlato.Nombre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                <!-- Foto editable -->
+                                <TextBlock Text="Foto del plato" FontWeight="Bold" Margin="0,8,0,0"/>
+                                <TextBox Text="{Binding SelectedPlato.Imagen, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                <!-- Tipo -->
+                                <TextBlock Text="Tipo de comida" FontWeight="Bold" Margin="0,8,0,0"/>
+                                <ComboBox ItemsSource="{Binding TiposComida}"
+                                          SelectedItem="{Binding SelectedPlato.Tipo, Mode=TwoWay}"/>
+
+                                <!-- Alérgenos -->
+                                <GroupBox Header="Alérgenos"
+                                          Margin="0,12,0,0"
+                                          BorderBrush="Black"
+                                          BorderThickness="2">
+                                    <UniformGrid Rows="2" Columns="2" Margin="8">
+                                        <CheckBox Content="Gluten"   IsChecked="{Binding SelectedPlato.Gluten}"/>
+                                        <CheckBox Content="Soja"     IsChecked="{Binding SelectedPlato.Soja}"/>
+                                        <CheckBox Content="Leche"    IsChecked="{Binding SelectedPlato.Leche}"/>
+                                        <CheckBox Content="Sulfitos" IsChecked="{Binding SelectedPlato.Sulfitos}"/>
+                                    </UniformGrid>
+                                </GroupBox>
+
+                            </StackPanel>
+
+                            <Button Content="Limpiar selección"
+                                    Command="{Binding LimpiarSeleccionCommand}"
+                                    HorizontalAlignment="Right"
+                                    Margin="0,16,0,0"/>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+            </Grid>
+        </Border>
+    </Grid>
+
+</Window>
