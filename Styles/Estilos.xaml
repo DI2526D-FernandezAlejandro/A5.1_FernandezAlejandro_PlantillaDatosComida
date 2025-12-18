@@ -2,72 +2,167 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:models="clr-namespace:A5_1.Models">
 
-  <!-- ===================== FUENTES ===================== -->
-  <FontFamily x:Key="FontAmericana">/Fonts/#Slim Summer</FontFamily>
-  <FontFamily x:Key="FontChina">/Fonts/#Chinese Wok Food St</FontFamily>
-  <FontFamily x:Key="FontMexicana">/Fonts/#Taco Salad</FontFamily>
+	<!-- ===================== FUENTES ===================== -->
+	<FontFamily x:Key="FontAmericana">/Fonts/#Slim Summer</FontFamily>
+	<FontFamily x:Key="FontChina">/Fonts/#Chinese Wok Food St</FontFamily>
+	<FontFamily x:Key="FontMexicana">/Fonts/#Taco Salad</FontFamily>
 
-  <!-- ===================== NOMBRE PLATO ===================== -->
-  <Style x:Key="NombrePlatoStyle" TargetType="TextBlock">
-    <Setter Property="FontSize" Value="20"/>
-    <Setter Property="FontWeight" Value="Bold"/>
-    <Setter Property="FontFamily" Value="Segoe UI"/>
-    <Style.Triggers>
-      <!-- Comparamos como string para evitar errores x:Static -->
-      <DataTrigger Binding="{Binding Tipo}" Value="Americana">
-        <Setter Property="FontFamily" Value="{StaticResource FontAmericana}"/>
-      </DataTrigger>
-      <DataTrigger Binding="{Binding Tipo}" Value="China">
-        <Setter Property="FontFamily" Value="{StaticResource FontChina}"/>
-      </DataTrigger>
-      <DataTrigger Binding="{Binding Tipo}" Value="Mexicana">
-        <Setter Property="FontFamily" Value="{StaticResource FontMexicana}"/>
-      </DataTrigger>
-    </Style.Triggers>
-  </Style>
+	<!-- ===================== NOMBRE PLATO ===================== -->
+	<Style x:Key="NombrePlatoStyle" TargetType="TextBlock">
+		<Setter Property="FontSize" Value="20"/>
+		<Setter Property="FontWeight" Value="Bold"/>
+		<Setter Property="FontFamily" Value="Segoe UI"/>
+		<Style.Triggers>
+			<DataTrigger Binding="{Binding Tipo}" Value="Americana">
+				<Setter Property="FontFamily" Value="{StaticResource FontAmericana}"/>
+			</DataTrigger>
+			<DataTrigger Binding="{Binding Tipo}" Value="China">
+				<Setter Property="FontFamily" Value="{StaticResource FontChina}"/>
+			</DataTrigger>
+			<DataTrigger Binding="{Binding Tipo}" Value="Mexicana">
+				<Setter Property="FontFamily" Value="{StaticResource FontMexicana}"/>
+			</DataTrigger>
+		</Style.Triggers>
+	</Style>
 
-  <!-- ===================== TARJETA PLATO ===================== -->
-  <Style x:Key="TarjetaPlatoStyle" TargetType="Border">
-    <Setter Property="Width" Value="200"/>
-    <Setter Property="Height" Value="250"/>
-    <Setter Property="Margin" Value="8"/>
-    <Setter Property="Padding" Value="8"/>
-    <Setter Property="Background" Value="White"/>
-    <Setter Property="BorderBrush" Value="Black"/>
-    <Setter Property="BorderThickness" Value="2"/>
-    <Setter Property="Effect">
-      <Setter.Value>
-        <DropShadowEffect Color="#AA000000" BlurRadius="12" ShadowDepth="6" Direction="315" Opacity="0.8"/>
-      </Setter.Value>
-    </Setter>
-  </Style>
+	<!-- ===================== TARJETA PLATO ===================== -->
+	<Style x:Key="TarjetaPlatoStyle" TargetType="Border">
+		<Setter Property="Width" Value="200"/>
+		<Setter Property="Height" Value="250"/>
+		<Setter Property="Margin" Value="8"/>
+		<Setter Property="Padding" Value="8"/>
+		<Setter Property="Background" Value="White"/>
+		<Setter Property="BorderBrush" Value="Black"/>
+		<Setter Property="BorderThickness" Value="2"/>
+		<Setter Property="Effect">
+			<Setter.Value>
+				<DropShadowEffect Color="#AA000000"
+								  BlurRadius="12"
+								  ShadowDepth="6"
+								  Direction="315"
+								  Opacity="0.8"/>
+			</Setter.Value>
+		</Setter>
+	</Style>
 
-  <!-- ===================== ICONO ALÉRGENO ===================== -->
-  <Style x:Key="AlergenoIconStyle" TargetType="Image">
-    <Setter Property="Width" Value="24"/>
-    <Setter Property="Height" Value="24"/>
-    <Setter Property="Margin" Value="2"/>
-    <Setter Property="Stretch" Value="Uniform"/>
-  </Style>
+	<!-- ===================== ICONO ALÉRGENO ===================== -->
+	<Style x:Key="AlergenoIconStyle" TargetType="Image">
+		<Setter Property="Width" Value="24"/>
+		<Setter Property="Height" Value="24"/>
+		<Setter Property="Margin" Value="2"/>
+		<Setter Property="Stretch" Value="Uniform"/>
+	</Style>
 
-  <!-- ===================== ESTILOS BÁSICOS ===================== -->
-  <Style TargetType="TextBox">
-    <Setter Property="Margin" Value="5"/>
-    <Setter Property="Padding" Value="5"/>
-  </Style>
+	<!-- ===================== TEXTBOX (A5.2) ===================== -->
+	<Style TargetType="TextBox">
+		<Setter Property="Margin" Value="5"/>
+		<Setter Property="Background" Value="White"/>
+		<Setter Property="BorderBrush" Value="Gray"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="TextBox">
+					<Border x:Name="Bd"
+							CornerRadius="6"
+							Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}">
 
-  <Style TargetType="ComboBox">
-    <Setter Property="Margin" Value="5"/>
-  </Style>
+						<ScrollViewer x:Name="PART_ContentHost"
+									  Margin="8"/>
+					</Border>
 
-  <Style TargetType="CheckBox">
-    <Setter Property="Margin" Value="5"/>
-  </Style>
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsFocused" Value="True">
+							<Setter TargetName="Bd"
+									Property="Effect">
+								<Setter.Value>
+									<DropShadowEffect BlurRadius="12"
+													  ShadowDepth="0"
+													  Opacity="0.5"/>
+								</Setter.Value>
+							</Setter>
 
-  <Style TargetType="Button">
-    <Setter Property="Margin" Value="5"/>
-    <Setter Property="Padding" Value="8"/>
-    <Setter Property="Background" Value="#EEE"/>
-  </Style>
+							<Setter Property="BorderBrush"
+									Value="#3399FF"/>
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+	<!-- ===================== COMBOBOX ===================== -->
+	<Style TargetType="ComboBox">
+		<Setter Property="Margin" Value="5"/>
+	</Style>
+
+	<!-- ===================== CHECKBOX (A5.2) ===================== -->
+	<Style TargetType="CheckBox">
+		<Setter Property="Margin" Value="5"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="CheckBox">
+					<StackPanel Orientation="Horizontal">
+						<Border Width="18"
+								Height="18"
+								CornerRadius="4"
+								BorderBrush="Black"
+								BorderThickness="1"
+								Background="White"
+								Margin="0,0,6,0">
+							<Path x:Name="CheckMark"
+								  Data="M 2 8 L 7 13 L 14 3"
+								  Stroke="#3399FF"
+								  StrokeThickness="2"
+								  Visibility="Collapsed"
+								  Margin="2"/>
+						</Border>
+
+						<ContentPresenter VerticalAlignment="Center"/>
+					</StackPanel>
+
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsChecked" Value="True">
+							<Setter TargetName="CheckMark"
+									Property="Visibility"
+									Value="Visible"/>
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+	<!-- ===================== BUTTON (A5.2) ===================== -->
+	<Style TargetType="Button">
+		<Setter Property="Margin" Value="5"/>
+		<Setter Property="Padding" Value="8"/>
+		<Setter Property="Background" Value="#EEEEEE"/>
+		<Setter Property="BorderBrush" Value="Black"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Border x:Name="Bd"
+							Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="6">
+						<ContentPresenter HorizontalAlignment="Center"
+										  VerticalAlignment="Center"/>
+					</Border>
+
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsMouseOver" Value="True">
+							<Setter TargetName="Bd"
+									Property="Background"
+									Value="#BEE1FF"/>
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
 
 </ResourceDictionary>
